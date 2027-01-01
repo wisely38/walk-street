@@ -8,7 +8,7 @@ const project = resolve(import.meta.dirname, "..");
 const manifest = loadManifest(project);
 const out = resolve(project, "dist/threert/v1");
 const staging = mkdtempSync(join(tmpdir(), "walk-street-package-"));
-const exclude = ["engine", "dist", "docs", "scene", "tools"];
+const exclude = ["engine", "docs", "scene", "tools"];
 const result = await packageProject(project, manifest, { out: staging, exclude });
 
 cpSync(staging, out, { recursive: true });
