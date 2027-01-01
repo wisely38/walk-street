@@ -33,8 +33,6 @@ jobs:
       - run: npm run package
       - run: test -f dist/threert/v1/files.json
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
