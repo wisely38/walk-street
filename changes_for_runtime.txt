@@ -42,6 +42,12 @@ Changes made:
    - Changed .gitmodules from doodlewind/ThreeRT to meshy-dev/ThreeRT.
    - Updated the submodule to a commit available from the current ThreeRT repository.
 
+7. Added a non-ray-tracing runtime mode:
+   - Switched the package renderer from hybrid to webgpu for GPUs without hardware ray queries.
+   - Removed hybrid-only renderer settings and lowered the package resolution to 720.
+   - This avoids requesting ray-traced pipelines and first-frame shader/acceleration-structure
+     builds on machines whose GPU cannot perform hardware ray tracing.
+
 7. Fixed GitHub Pages configuration:
    - Ensured GitHub Pages was enabled for the repository with GitHub Actions as the source.
    - Removed workflow attempts to enable Pages through the repository token, which did not
