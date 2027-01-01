@@ -1,0 +1,44 @@
+{
+  "name": "Walk Street",
+  "id": "app.threert.walkstreet",
+  "version": "1.0.0",
+  "build": 1,
+  "description": "A seamless 58.98 km² walkable Tokyo open world with hardware ray tracing.",
+  "entry": "scene/walk-street.game.ts",
+  "renderer": "hybrid",
+  "hybrid": {
+    "quality": "high",
+    "denoiser": "temporal",
+    "upscaler": "auto",
+    "targetFps": 60
+  },
+  "resolution": 1080,
+  "input": {
+    "keyboard": {
+      "needs": ["input.text", "input.pointer"]
+    },
+    "gamepad": {
+      "needs": ["input.buttons", "input.analog.left", "input.analog.right"]
+    }
+  },
+  "controls": {
+    "gamepad": "standard"
+  },
+  "guide": {
+    "hint": "WASD walks · Mouse looks · E opens doors · B boards vehicles",
+    "start": "Click the viewport to capture mouse look. Walk the streets, enter shops, and explore the unified Tokyo districts.",
+    "rows": [
+      ["WASD", "Walk"],
+      ["Mouse", "Look"],
+      ["Shift", "Jog / boost"],
+      ["E", "Open or close a storefront door"],
+      ["B", "Board a vehicle"],
+      ["C", "Start the fly-in tour"],
+      ["V", "Cycle viewpoints"],
+      ["F", "Toggle walking and free flight"],
+      ["1 / 2 / 3 / 4", "Change mood"],
+      ["R", "Toggle rain"],
+      ["M", "Toggle denoising mode"]
+    ]
+  }
+}
