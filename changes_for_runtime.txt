@@ -44,7 +44,7 @@ Changes made:
 
 7. Added a non-ray-tracing runtime mode:
    - Switched the package renderer from hybrid to webgpu for GPUs without hardware ray queries.
-   - Removed hybrid-only renderer settings and lowered the package resolution to 720.
+   - Removed hybrid-only renderer settings and lowered the package resolution to 540.
    - This avoids requesting ray-traced pipelines and first-frame shader/acceleration-structure
      builds on machines whose GPU cannot perform hardware ray tracing.
 

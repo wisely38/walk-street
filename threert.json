@@ -2,13 +2,13 @@
   "name": "Walk Street",
   "id": "app.threert.walkstreet",
   "version": "1.0.0",
-  "build": 3,
+  "build": 4,
   "description": "A seamless 58.98 km² walkable Tokyo open world with hardware ray tracing.",
   "entry": "threert/main.ts",
   "assets": ".",
   "package": "https://wisely38.github.io/walk-street/threert/v1/",
   "renderer": "webgpu",
-  "resolution": 720,
+  "resolution": 540,
   "input": {
     "keyboard": {
       "needs": ["input.text", "input.pointer"]
