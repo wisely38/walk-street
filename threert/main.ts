@@ -27,6 +27,7 @@ function replaceScene(target: ThreeScene, source: ThreeScene) {
 
 const game = defineGame<Record<string, never>>({
   state: {},
+  handlers: {},
   keys: {},
   setup(ctx) {
     roomId = ctx.roomId || roomId;
