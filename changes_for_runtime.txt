@@ -34,6 +34,10 @@ Changes made:
    - Verifies dist/threert/v1/files.json exists.
    - Uploads dist as a GitHub Pages artifact and deploys it.
 
+   - The package builder now runs tools/bundle.ts before staging the package, because
+     the scene requires generated clusters/ assets (Nanite pages, world partition,
+     crowd poses, vehicle parts, and related textures).
+
 6. Fixed the ThreeRT submodule reference:
    - Changed .gitmodules from doodlewind/ThreeRT to meshy-dev/ThreeRT.
    - Updated the submodule to a commit available from the current ThreeRT repository.
