@@ -1,0 +1,56 @@
+Walk Street ThreeRT runtime changes
+
+The original project did not contain a ThreeRT package manifest or a package publication workflow.
+
+Changes made:
+
+1. Added threert.json:
+   - Added ThreeRT app identity, version, build, description, entry point, renderer settings,
+     input controls, and guide metadata.
+   - Set the entry to threert/main.ts.
+   - Set assets to "." so the package can include project assets.
+   - Set package to https://wisely38.github.io/walk-street/threert/v1/.
+
+2. Added threert/main.ts:
+   - Imports installNodeHost from @threert/gameplay.
+   - Imports the existing walk-street game definition.
+   - Installs the game as the runtime entry so the package entry is a game rather than a library.
+
+3. Updated the scene entry exports:
+   - Removed exports for internal helper symbols that prevented the ThreeRT packager from
+     accepting the entry module as a standalone game.
+
+4. Added package tooling:
+   - Added tools/package.ts.
+   - Added an npm "package" script.
+   - Builds the project with the ThreeRT CLI into dist/threert/v1.
+   - Copies the package into a staging directory before publishing to avoid packaging
+     dist as an asset of itself.
+   - Excludes source-only folders that are not needed at runtime.
+
+5. Added GitHub Pages deployment:
+   - Added .github/workflows/pages.yml.
+   - Builds the ThreeRT package on pushes to main.
+   - Verifies dist/threert/v1/files.json exists.
+   - Uploads dist as a GitHub Pages artifact and deploys it.
+
+6. Fixed the ThreeRT submodule reference:
+   - Changed .gitmodules from doodlewind/ThreeRT to meshy-dev/ThreeRT.
+   - Updated the submodule to a commit available from the current ThreeRT repository.
+
+7. Fixed GitHub Pages configuration:
+   - Ensured GitHub Pages was enabled for the repository with GitHub Actions as the source.
+   - Removed workflow attempts to enable Pages through the repository token, which did not
+     have sufficient permissions.
+
+Result:
+
+The runtime package is published at:
+https://wisely38.github.io/walk-street/threert/v1/
+
+The package manifest used by ThreeRT is:
+https://wisely38.github.io/walk-street/threert/v1/files.json
+
+The malformed URL containing /threert/walk-street/ was not a valid published path.
+The correct fork URL to add in ThreeRT is:
+https://github.com/wisely38/walk-street
