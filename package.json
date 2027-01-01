@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "bundle": "node tools/bundle.ts",
+    "package": "node tools/package.ts",
     "shot": "node tools/shot.ts",
     "reel": "node tools/record-reel.ts",
     "demo": "./tools/demo.sh golden"

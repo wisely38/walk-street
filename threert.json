@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "build": 1,
   "description": "A seamless 58.98 km² walkable Tokyo open world with hardware ray tracing.",
-  "entry": "scene/walk-street.game.ts",
+  "entry": "threert/main.ts",
+  "assets": ".",
+  "package": "https://wisely38.github.io/walk-street/threert/v1/",
   "renderer": "hybrid",
   "hybrid": {
     "quality": "high",

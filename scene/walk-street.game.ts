@@ -185,7 +185,7 @@ const MOODS: Record<Mood, MoodPreset> = {
   },
 };
 
-export interface HeroView {
+interface HeroView {
   name: string;
   pos: V3;
   target: V3;
@@ -208,7 +208,7 @@ const HERO_VIEWS: HeroView[] = [
 // velocity continuity with strictly zero vertical overshoot when settling onto
 // 1.66 m eye-level walking!
 // =============================================================================
-export const FLYIN_DURATION = 16.0;
+const FLYIN_DURATION = 16.0;
 const FLYIN_RAIL_CROSS_SEC = 0.34 * FLYIN_DURATION; // 5.44 s: exact crossing of both bullet trains at u = 0.34
 
 interface FlyInKeyframe {
@@ -291,7 +291,7 @@ const evalTgtY = buildMonotoneChannel(FLYIN_US, FLYIN_KEYS.map((k) => k.target[1
 const evalTgtZ = buildMonotoneChannel(FLYIN_US, FLYIN_KEYS.map((k) => k.target[2]));
 const evalFov  = buildMonotoneChannel(FLYIN_US, FLYIN_KEYS.map((k) => k.fov));
 
-export function sampleFlyInPose(rawU: number): {
+function sampleFlyInPose(rawU: number): {
   pos: V3;
   target: V3;
   fov: number;
