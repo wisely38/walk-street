@@ -48,6 +48,12 @@ Changes made:
    - This avoids requesting ray-traced pipelines and first-frame shader/acceleration-structure
      builds on machines whose GPU cannot perform hardware ray tracing.
 
+8. Added a lightweight runtime bootstrap:
+   - threert/main.ts now creates a small camera, ground, marker and directional light first.
+   - The full Walk Street game module is dynamically imported after the lightweight first frame.
+   - The full scene is then installed and its normal frame loop takes over.
+   - This separates package startup from the expensive full-world scene and shader preparation.
+
 7. Fixed GitHub Pages configuration:
    - Ensured GitHub Pages was enabled for the repository with GitHub Actions as the source.
    - Removed workflow attempts to enable Pages through the repository token, which did not

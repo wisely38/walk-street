@@ -2,7 +2,7 @@
   "name": "Walk Street",
   "id": "app.threert.walkstreet",
   "version": "1.0.0",
-  "build": 4,
+  "build": 5,
   "description": "A seamless 58.98 km² walkable Tokyo open world with hardware ray tracing.",
   "entry": "threert/main.ts",
   "assets": ".",
